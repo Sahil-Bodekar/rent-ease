@@ -7,7 +7,9 @@ export default async function Navbar() {
   return (
     <nav className="flex flex-wrap items-center justify-between gap-3 bg-teal-900 p-4 text-white">
       <Link href="/" className="text-xl font-bold">RentEase</Link>
-      <div className="flex items-center gap-4">
+      <div className="flex flex-wrap items-center gap-4">
+        <Link href="/products">Products</Link>
+        {user?.role === "admin" && <Link href="/admin/products">Admin</Link>}
         {user ? (
           <>
             <span>Hi, {user.name}</span>
