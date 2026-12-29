@@ -4,8 +4,6 @@ import { connectDB } from "@/lib/db";
 import Product from "@/models/Product";
 import AdminProducts from "@/components/AdminProducts";
 
-export const instant = false;
-
 export default async function Page() {
   const user = await getUser();
   if (user?.role !== "admin") redirect("/");

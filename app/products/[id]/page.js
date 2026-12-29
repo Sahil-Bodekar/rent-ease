@@ -5,8 +5,6 @@ import Product from "@/models/Product";
 import AddToCart from "@/components/AddToCart";
 import { connection } from "next/server";
 
-export const instant = false;
-
 export default async function ProductPage({ params }) {
   const { id } = await params;
   if (!isValidObjectId(id)) notFound();

@@ -4,8 +4,6 @@ import { connectDB } from "@/lib/db";
 import { CATEGORIES } from "@/lib/categories";
 import Product from "@/models/Product";
 
-export const instant = false;
-
 export default async function ProductsPage({ searchParams }) {
   const { category } = await searchParams;
   await connection();

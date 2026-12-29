@@ -1,6 +1,7 @@
 import { connectDB } from "@/lib/db";
 import { getUser } from "@/lib/auth";
-import { CITIES, dateFromToday } from "@/lib/delivery";
+import { dateFromToday } from "@/lib/delivery";
+import { getCities } from "@/lib/cities";
 import Order from "@/models/Order";
 import Product from "@/models/Product";
 
@@ -12,7 +13,7 @@ export async function POST(req) {
 
   const { items, address, city, pincode, phone, deliveryDate } = await req.json();
   if (!Array.isArray(items) || items.length === 0) return fail("Cart khali hai");
-  if (!CITIES.includes(city)) return fail("Is city mein delivery nahi hai");
+  if (!(await getCities()).includes(city)) return fail("Is city mein delivery nahi hai");
   if (!(deliveryDate >= dateFromToday(1) && deliveryDate <= dateFromToday(30))) {
     return fail("Delivery date kal se 30 din ke andar chunein");
   }

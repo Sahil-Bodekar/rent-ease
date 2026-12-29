@@ -2,15 +2,19 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { getCart, saveCart } from "@/lib/cart";
-import { CITIES, dateFromToday } from "@/lib/delivery";
+import { dateFromToday } from "@/lib/delivery";
 
 export default function CartPage() {
   const router = useRouter();
   const [items, setItems] = useState([]);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const [cities, setCities] = useState([]);
 
-  useEffect(() => setItems(getCart()), []);
+  useEffect(() => {
+    setItems(getCart());
+    fetch("/api/cities").then((r) => r.json()).then(setCities);
+  }, []);
 
   function remove(id) {
     const next = items.filter((i) => i.productId !== id);
@@ -55,7 +59,7 @@ export default function CartPage() {
 
       <form onSubmit={checkout} className="space-y-3">
         <textarea name="address" placeholder="Full address" required className={input} />
-        <select name="city" className={input}>{CITIES.map((c) => <option key={c}>{c}</option>)}</select>
+        <select name="city" required className={input}>{cities.map((c) => <option key={c}>{c}</option>)}</select>
         <input name="pincode" placeholder="Pincode (6 digits)" pattern="\d{6}" required className={input} />
         <input name="phone" placeholder="Mobile number (10 digits)" pattern="\d{10}" required className={input} />
         <label className="block">
