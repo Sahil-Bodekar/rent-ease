@@ -39,9 +39,7 @@ export default async function ProductsPage({ searchParams }) {
         ))}
       </div>
 
-      {products.length === 0 && (
-        <p>Is category mein abhi koi product nahi hai.</p>
-      )}
+      {products.length === 0 && <p>No products found in this category.</p>}
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((p) => (
