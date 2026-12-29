@@ -9,10 +9,11 @@ export default async function Navbar() {
       <Link href="/" className="text-xl font-bold">RentEase</Link>
       <div className="flex flex-wrap items-center gap-4">
         <Link href="/products">Products</Link>
-        {user?.role === "admin" && <Link href="/admin/products">Admin</Link>}
+        <Link href="/cart">Cart</Link>
+        {user?.role === "admin" && <Link href="/admin">Admin</Link>}
         {user ? (
           <>
-            <span>Hi, {user.name}</span>
+            <Link href="/orders">My rentals</Link>
             <LogoutButton />
           </>
         ) : (
