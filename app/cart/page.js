@@ -52,7 +52,9 @@ export default function CartPage() {
 
   if (items.length === 0)
     return (
-      <p className="p-6">Cart khali hai. Products page se item add karein.</p>
+      <p className="p-6">
+        our cart is empty. Browse our products to add items..
+      </p>
     );
 
   return (
